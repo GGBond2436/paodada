@@ -270,7 +270,7 @@ input[type=date],select{background:#FFF;border:1px solid var(--line);color:var(-
  opacity:.42;animation:tbSheen 11s ease-in-out infinite}
 @keyframes tbSheen{0%{transform:translateX(-9%)}50%{transform:translateX(9%)}100%{transform:translateX(-9%)}}
 @media (prefers-reduced-motion:reduce){.tabbar::after{animation:none}}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);touch-action:none}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);touch-action:none}
 .tab{position:relative;z-index:0;background:none;border:none;font-family:inherit;font-size:11.5px;color:#6F7A63;padding:10px 0 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:24px;transition:transform .2s cubic-bezier(.2,.9,.25,1),color .2s}
 .tab:active{transform:scale(.94)}
 .tab .ico{transition:transform .25s cubic-bezier(.2,.9,.25,1)}
@@ -347,6 +347,76 @@ input[type=date],select{background:#FFF;border:1px solid var(--line);color:var(-
 .toast.show{opacity:1;transform:translate(-50%,0);animation:toastIn .34s var(--spring)}
 @keyframes toastIn{0%{opacity:0;transform:translate(-50%,14px) scale(.94)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
 textarea{width:100%;background:#FFF;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:13px;font-family:inherit;min-height:64px;color:var(--ink)}
+
+/* ===== 加菲教练 ===== */
+.tab .ico{display:flex;align-items:center;justify-content:center;min-height:20px}
+.tab .ico .cico{width:21px;height:21px;display:block;transition:transform .25s cubic-bezier(.2,.9,.25,1)}
+.tab.on .ico .cico{transform:scale(1.1) translateY(-1px)}
+.cc-card{display:flex;gap:12px;align-items:center;margin-top:9px;padding:13px 14px;cursor:pointer;transition:transform .18s var(--ease)}
+.cc-card:active{transform:scale(.985)}
+.cc-ava{width:56px;height:56px;flex:none;border-radius:17px;background:linear-gradient(160deg,#FFF9E8,#F3EEDC);border:1px solid #EBDFC2;display:grid;place-items:center;overflow:hidden}
+.cc-ava .mascot{width:50px;height:50px;animation:none}
+.cc-body{flex:1;min-width:0}
+.cc-body b{font-size:13.5px;display:flex;align-items:center;gap:6px}
+.cc-tag{font-size:9px;font-weight:800;color:#4E5B1E;background:#EDF6CB;border-radius:5px;padding:2px 5px;letter-spacing:.5px}
+.cc-q{font-size:12px;color:#5F675A;line-height:1.55;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cc-hero{background:linear-gradient(168deg,#FFFDF5 0%,#FBF8EA 62%,#F5F2E3 100%);border:1px solid #EDE6D0;border-radius:20px;padding:15px;display:flex;gap:12px;align-items:flex-start;margin-top:12px;box-shadow:0 2px 10px rgba(70,60,25,.04)}
+.cc-hero .mascot{width:82px;height:82px;animation:none;flex:none}
+.cc-bub{position:relative;flex:1;min-width:0;background:#FFF;border:1px solid #EEE9DA;border-radius:15px;padding:11px 13px}
+.cc-bub:before{content:'';position:absolute;left:-6px;top:24px;width:10px;height:10px;background:#FFF;border-left:1px solid #EEE9DA;border-bottom:1px solid #EEE9DA;transform:rotate(45deg)}
+.cc-bub .hi{font-size:11px;color:#9A937C;margin-bottom:4px}
+.cc-bub p{margin:0;font-size:13px;line-height:1.72;color:#2A2F24;font-weight:600;letter-spacing:.1px}
+.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cc-cell{background:var(--surf);border:1px solid var(--line);border-radius:15px;padding:11px 12px}
+.cc-cell .l{font-size:10.5px;color:#8A9284;letter-spacing:.3px}
+.cc-cell .v{font-size:19px;font-weight:800;letter-spacing:-.5px;margin-top:2px;line-height:1.2}
+.cc-cell .v small{font-size:10.5px;font-weight:600;color:#8A9284;margin-left:2px}
+.cc-plan{padding:4px 16px}
+.cc-pr{display:flex;gap:10px;padding:12px 0;border-top:1px dashed var(--line)}
+.cc-plan .cc-pr:first-child{border-top:none}
+.cc-pr .pd{flex:none;width:40px;font-size:11.5px;font-weight:700;color:#6C7367;padding-top:3px}
+.cc-pr .pb{flex:1;min-width:0}
+.cc-pr .pb b{font-size:13.5px;display:block;margin-top:3px}
+.cc-pr .pb span{font-size:11.5px;color:#8A9284;line-height:1.65;display:block;margin-top:3px}
+.cc-pr .pb .pi{display:inline-block;font-size:10px;line-height:1.5;margin-top:0}
+.cc-pr .pi{font-size:10px;font-weight:800;color:#4E5B1E;background:#EDF6CB;border-radius:5px;padding:2px 6px;display:inline-block}
+.cc-ask{display:flex;flex-wrap:wrap;gap:8px}
+.cc-note{font-size:11.5px;color:#7B8474;line-height:1.8}
+.cc-quote{font-size:13.5px;line-height:1.8;color:#2A2F24}
+
+
+/* ===== 周计划与打卡 ===== */
+.pitem{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px dashed var(--line)}
+.pitem:first-child{border-top:none}
+.pdays{flex:none;width:44px;font-size:12px;font-weight:700;color:#6C7367}
+.pdays small{display:block;font-size:10px;color:#98A18F;font-weight:600;margin-top:2px}
+.pmain{flex:1;min-width:0}
+.pmain b{font-size:13.5px;display:block}
+.pmain span{font-size:11.5px;color:#8A9284;display:block;margin-top:3px}
+.pstat{flex:none;font-size:11px;font-weight:800;border-radius:8px;padding:4px 8px}
+.pstat.wait{background:#F7F8F0;border:1px solid var(--line);color:#7B8474}
+.pstat.done{background:#EDF6CB;border:1px solid #D8E6A4;color:#4E5B1E}
+.saywrap{margin-top:9px;display:flex;gap:8px;align-items:stretch}
+.saywrap textarea{flex:1;min-height:46px;height:46px;padding:11px 12px;font-size:13px;line-height:1.5;border-radius:13px}
+.saywrap .btn{width:74px;flex:none;padding:0;height:46px;font-size:13.5px}
+.ccq{margin-top:10px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 5px 5px 14px;box-shadow:0 8px 22px rgba(45,55,35,.07)}
+.ccq .mg{width:15px;height:15px;flex:none;opacity:.4}
+.ccq input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:13px;padding:9px 0;color:#2A2F24}
+.ccq input::placeholder{color:#A8AF9E}
+.ccq .go{flex:none;width:56px;height:34px;border:0;border-radius:999px;background:var(--acc);color:#2A2F24;font-size:13px;font-weight:600}
+.ccq-b{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.ccq-q{font-size:11.5px;color:#8A9284;margin-bottom:6px}
+.ccq-a{font-size:13.5px;line-height:1.8;color:#2A2F24}
+.ccopt{display:block;width:100%;text-align:left;margin-top:8px;padding:11px 13px;border-radius:12px;border:1px solid #DCE6B8;background:#FBFDF1}
+.ccopt b{display:block;font-size:13px;color:#2A2F24}
+.ccopt span{display:block;font-size:11.5px;color:#8A9284;margin-top:3px}
+
+.sug{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.opt2{width:100%;text-align:left;padding:12px 13px;border-radius:13px;border:1px solid var(--line);background:#F9FAF2;font-family:inherit;cursor:pointer;margin-top:8px}
+.opt2 b{font-size:13.5px;display:block;color:#26301A}
+.opt2 span{font-size:11.5px;color:#8A9284;display:block;margin-top:3px}
+.opt2:active{transform:scale(.985)}
+
 </style>
 </head>
 <body>
@@ -362,6 +432,7 @@ textarea{width:100%;background:#FFF;border:1px solid var(--line);border-radius:1
 <nav class="tabbar"><span class="gpill" id="gpill"><span class="gp-rim"></span><span class="gp-wave"></span><span class="gp-shine"></span></span><div class="tabs">
   <button class="tab" data-tab="today"><span class="ico">📊</span>摘要</button>
   <button class="tab" data-tab="runhome"><span class="ico">🏃</span>跑步</button>
+  <button class="tab" data-tab="coach"><span class="ico" id="icCoach"></span>教练</button>
   <button class="tab" data-tab="log"><span class="ico">📈</span>记录</button>
   <button class="tab" data-tab="me"><span class="ico">👤</span>我的</button>
 </div></nav>
@@ -409,7 +480,8 @@ function load(){
    s.steps=s.steps||{};
    s.logs.sort(function(a,b){return a.date<b.date?1:-1;});
    s.steps=s.steps||{};
-   delete s.plan;delete s.draft;delete s.profile;
+   delete s.draft;delete s.profile;
+   s.plan=s.plan||null;s.planPrefs=s.planPrefs||null;
    return s;
   }
  }catch(e){}
@@ -671,7 +743,7 @@ function render(){
  var v=document.getElementById('view');
  killMap('rTrack');killMap('rLive');killMap('oLive');
  document.getElementById('hds').textContent=streak();
- var navTab=(tab==='run'||tab==='others'||tab==='other')?'runhome':(tab==='settings'?'me':tab);
+ var navTab=(tab==='run'||tab==='others'||tab==='other')?'runhome':(tab==='settings'?'me':(tab==='plan'?'today':tab));
  var tabs=document.querySelectorAll('.tab');
  for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle('on',tabs[i].getAttribute('data-tab')===navTab);
  placePill(false);
@@ -681,6 +753,8 @@ function render(){
   if(runS&&runS.on&&runS.gps&&runS.showMap)updateLiveMap();}
  else if(tab==='settings')v.innerHTML=viewSettings();
  else if(tab==='today')v.innerHTML=viewToday();
+ else if(tab==='coach')v.innerHTML=viewCoach();
+ else if(tab==='plan')v.innerHTML=viewPlan();
  else if(tab==='runhome')v.innerHTML=viewRunHome();
  else if(tab==='others')v.innerHTML=viewOthers();
  else if(tab==='other'){v.innerHTML=viewOther();paintOther();if(otherS&&otherS.fin&&otherS.track&&otherS.track.length>1&&document.getElementById('rTrack'))drawMap('rTrack',otherS.track);}
@@ -688,6 +762,9 @@ function render(){
  else v.innerHTML=viewMe();
 }
 
+function catIcon(){
+ return mascotSvg(1).replace('class="mascot"','class="cico"').replace('viewBox="0 0 120 120"','viewBox="12 6 96 100"');
+}
 function goTab(t){tab=t;render();}
 
 function dcard(label,num,unit,sub,color,go){
@@ -697,6 +774,459 @@ function dcard(label,num,unit,sub,color,go){
   '<div class="sub">'+sub+'</div></div>';
 }
 
+/* ===== 加菲教练 ===== */
+var ccA=null,ccSeed=0;
+function ccSteps7(){
+ var m=state.steps||{},sum=0,n=0,d=today();
+ for(var i=0;i<7;i++){var v=m[addD(d,-i)];if(v!=null){sum+=v;n++;}}
+ return {sum:sum,n:n,avg:n?Math.round(sum/n):null};
+}
+function ccOthers(){
+ var out=[];state.logs.forEach(function(l){if(l.kind==='other')out.push(l);});
+ return out;
+}
+function ccRuns7(){
+ var out=[];runLogs().forEach(function(l){if(daysAgo(l.date)<=6)out.push(l);});
+ return out;
+}
+function ccCtx(){
+ var st=statsOf(),wr=weekRun(),b=base4(),last=lastRun(),s7=ccSteps7(),oth=ccOthers();
+ var dSince=last?daysAgo(last.date):null,runs7=ccRuns7(),dist7=0,sec7=0,pdist=0;
+ runs7.forEach(function(l){dist7+=l.dist||0;if(l.dist>0&&l.duration>0){sec7+=l.duration;pdist+=l.dist;}});
+ var other30=oth.filter(function(l){return daysAgo(l.date)<=29;});
+ return {st:st,wr:wr,b:b,last:last,dSince:dSince,streak:streak(),s7:s7,others:other30,
+  runs7:runs7,dist7:dist7,pace7:(pdist?Math.round(sec7/pdist*1000):null),
+  ratio:(b.km>0?wr.km/b.km:null),step:stepOf()};
+}
+function ccTone(c){
+ if(!c.st.runs)return 'first';
+ if(c.dSince>=7)return 'comeback';
+ if(c.streak>=5)return 'streak';
+ if(c.ratio!=null&&c.ratio>=1.35)return 'overload';
+ if(c.dSince===0)return 'after';
+ return 'steady';
+}
+function ccHi2(c){return (c.wr.n?('这周 '+c.wr.n+' 次的状态我记着，'):'还没开始也不急，');}
+function ccPaceTxt(p){
+ if(!p)return '—';
+ var m=Math.floor(p/60),s=p%60;
+ return m+"'"+('0'+s).slice(-2)+'"';
+}
+function ccHi(){
+ var h=new Date().getHours();
+ if(h<5)return '凌晨还在';
+ if(h<9)return '早上好';
+ if(h<12)return '上午好';
+ if(h<14)return '中午好';
+ if(h<18)return '下午好';
+ if(h<22)return '晚上好';
+ return '夜深了';
+}
+function ccLine(c){
+ var tone=ccTone(c);
+ if(tone==='first')return '你的记录还是空的。今晚先跑 15 分钟就行，不用换装备、不用挑日子，本猫在旁边看着。';
+ if(c.dSince===0)return '今天已经跑了 '+fmtDist(c.last.dist)+' / '+fmtClock(c.last.duration||0)+'。剩下的时间交给吃饭和睡觉，别再加了。';
+ if(c.dSince===1)return '昨天跑了 '+fmtDist(c.last.dist)+'，今天适合轻一点。连着两天上强度，膝盖会先抗议。';
+ if(c.dSince>=3&&c.dSince<=6)return '上次是 '+c.dSince+' 天前。没关系，今天 15 分钟就能把节奏接回来，不用补课。';
+ return '上次是 '+c.dSince+' 天前。回来这件事本身，比跑多远更重要。';
+}
+function ccFacts(c){
+ var f=[];
+ var km=(c.wr.km/1000);
+ f.push('本周 <b>'+km.toFixed(1)+' 公里</b> · '+c.wr.n+' 次'+(c.ratio==null?'':(c.wr.km<8000?'，刚恢复，先别急着比较':'，约为近 4 周均值的 '+Math.round(c.ratio*100)+'%')));
+ f.push('上次跑步：'+(c.dSince===0?'今天':(c.dSince==null?'还没有记录':c.dSince+' 天前'))+' · 连续 <b>'+c.streak+' 天</b>');
+ f.push('今日步数：'+(c.step==null?'还没同步':'<b>'+fmtInt(c.step)+'</b> 步')+(c.s7.avg!=null?(' · 近 7 天均值 '+fmtInt(c.s7.avg)+' 步'):''));
+ f.push('近 7 天跑量：<b>'+(c.dist7/1000).toFixed(1)+' 公里</b> / '+c.runs7.length+' 次'+(c.pace7?(' · 均配速 '+ccPaceTxt(c.pace7)):''));
+ if(c.others.length){var o=c.others[0],oc={};c.others.forEach(function(l){oc[l.title]=(oc[l.title]||0)+1;});
+  var top=Object.keys(oc).sort(function(a,b){return oc[b]-oc[a];})[0];
+  f.push('近 30 天交叉训练：<b>'+c.others.length+' 次</b>，主要是'+esc(top));
+ }else{f.push('近 30 天没有交叉训练记录，力量和拉伸可以补一点');}
+ return f;
+}
+function ccAdvice(c,tone){
+ var km=(c.wr.km/1000).toFixed(1);
+ if(tone==='first')return '先别定"每天跑"，定"每周 3 次、每次 15 分钟"。次数比距离更容易变成习惯，等身体记住了，再加量。';
+ if(tone==='comeback')return '这周的目标是把次数拉回 2–3 次，不是把落下的公里补回来。身体不认补课，只认节奏。';
+ if(tone==='overload')return '这周 '+km+' 公里，比基线快了不少。跑量涨得太急，受伤风险比进步来得快，建议砍掉一次，长距离缩 20%。';
+ if(tone==='streak')return '连续 '+c.streak+' 天，疲劳在累积。安排一天完全休息，比多跑一次更值——休息也是训练的一部分。';
+ if(tone==='after')return '今天这 '+fmtDist(c.last.dist)+' 已经把该做的做完了。今天的目标不是再多，而是让明天还能跑。';
+ return '节奏是稳的：本周 '+km+' 公里、'+c.wr.n+' 次。保持这个量再两周，再考虑加距离或提速。';
+}
+function ccPlan(c,tone){
+ var d0=c.dSince,hot=(tone==='overload'||tone==='streak'),rows=[];
+ if(d0===0){
+  rows.push({d:'今天',tag:'恢复',t:'走 20 分钟 + 拉伸',s:'刚跑完别再叠量，晚上早点睡，明天才有腿'});
+ }else if(d0>=3){
+  rows.push({d:'今天',tag:'唤醒',t:'慢跑 15 分钟',s:'隔了 '+d0+' 天，慢到能说话，先找回节奏'});
+ }else{
+  rows.push({d:'今天',tag:'轻松跑',t:'20–25 分钟',s:'配速比平时慢半分钟，跑完还有余力才叫轻松'});
+ }
+ if(hot){
+  rows.push({d:'明天',tag:'休息',t:'什么都不练',s:'这周的量已经够了，躺平是今天最该做的事'});
+ }else{
+  rows.push({d:'明天',tag:'交叉',t:'核心 + 拉伸 15 分钟',s:'平板支撑 3 组、臀桥 3 组，跑步的底子在腿上也在腰上'});
+ }
+ if(c.wr.n<2){
+  rows.push({d:'后天',tag:'补次数',t:'30 分钟慢跑',s:'本周才 '+c.wr.n+' 次，先把次数补到 3 次'});
+ }else if(c.ratio!=null&&c.ratio>1.3){
+  rows.push({d:'后天',tag:'减量',t:'轻松跑 20 分钟',s:'这周接近上限了，收着跑，把状态留到下周'});
+ }else{
+  rows.push({d:'后天',tag:'提一点',t:'4 组 1 分钟快 + 2 分钟慢',s:'只在腿不酸、睡够的前提下做'});
+ }
+ return rows;
+}
+function ccFrame(c){
+ var bkm=(c.b.km/1000);
+ if(c.ratio==null||!c.b.has)return '一周 3 次、单次 20–30 分钟就够起步，撑过三周再谈配速。';
+ if(c.ratio>1.3)return '这周比基线高了，下周回到 '+(bkm*1.1).toFixed(1)+' 公里左右就稳。';
+ return '你的基线是每周 '+bkm.toFixed(1)+' 公里，这周在合理区间，别急着跳档。';
+}
+var CC_Q={
+ first:[
+ '不用证明给谁看。你今天愿意换鞋出门，这件事本身就比昨天强。',
+ '本猫一般不下床，但看到你真去跑了——行，这局算你赢。',
+ '前三次最难，撑过去它就变成习惯；撑不过去也没关系，明天再来一次。',
+ '慢一点没关系，能一直跑下去的人本来就少。'
+ ],
+ comeback:[
+ '隔了这些天还愿意回来，比从来没停过更难得。身体会记得你。',
+ '别一上来就想补回来。欠的账身体不认，它只认节奏。',
+ '那个能跑的你还在，只是需要几天重新上线。',
+ '回来就好。本猫等你很久了，嘴上不说而已。'
+ ],
+ streak:[
+ '连着跑了这么多天，你现在最需要的不是意志力，是一天什么都不干。',
+ '会休息的人才跑得久。今天躺平，本猫批准了。',
+ '别把坚持变成硬撑，硬撑撑不到月底。',
+ '你已经证明自己能坚持，接下来该证明自己会刹车。'
+ ],
+ overload:[
+ '这周的量超了基线不少，进步是真的，风险也是真的。',
+ '跑量涨得太快，膝盖不会跟你讲道理。这周收一点，下周还能加。',
+ '你不是不够努力，是努力得有点急。',
+ '慢下来不是退步，是把状态留到该爆发的那天。'
+ ],
+ after:[
+ '跑完了就好好吃饭。今天流的汗，值得一顿不心虚的晚饭。',
+ '今天的你比早上出门时结实了一点，虽然照镜子看不出来。',
+ '记一笔，然后忘掉它。明天照常，这才叫节奏。',
+ '本猫赏你一个下午的躺平，不许内疚。'
+ ],
+ steady:[
+ '稳着来的人最后都跑得更远，你现在的节奏就挺好。',
+ '不用每天都猛，能一直来，就已经赢了大多数人。',
+ '今天这点量不算什么，攒着，三个月后你自己会惊讶。',
+ '有记录的习惯，比三分钟热度值钱得多。'
+ ]
+};
+function ccQuote(c){
+ var arr=CC_Q[ccTone(c)],i=(daysAgo('2000-01-01')+ccSeed)%arr.length;
+ return arr[i];
+}
+var ccQ=null;
+function ccOptsHtml(){
+ if(!pendingChange)return '';
+ var opts=pendingChange.opts.map(function(o,i){
+  return '<button class="ccopt" onclick="sayConfirm('+i+')"><b>'+WK[o.wd-1]+' · '+o.minutes+' 分钟'+(o.minutes<=15?' 快走':'')+'</b>'+
+   '<span>'+o.tag+' · 确认后仍是待完成</span></button>';
+ }).join('');
+ return '<div class="ccq-b" style="border-color:#DCE6B8"><div class="ccq-a">把「'+WK[wdi(pendingChange.item.date)-1]+' · '+pendingChange.item.minutes+' 分钟」换个时间，选一个：</div>'+opts+'</div>';
+}
+var CC_KB=[],CC_IDS={};
+function K(id,re,arr){CC_KB.push({id:id,re:re,arr:arr});CC_IDS[id]=1;}
+function pickI(n){return (daysAgo('2000-01-01')+ccSeed+Math.abs(n))%1e6;}
+function pk(arr,c){var i=pickI(arr.length+c.wr.n)%arr.length;return arr[i];}
+function pl(){return planItems()||[];}
+function nd(c){return c.wr.n?('这周你已经跑了 '+c.wr.n+' 次'):'这周还没开张';}
+
+K('greet',/^(hi|hello|hey|嗨|哈喽|哈啰|你好|您好|在吗|在不在|早上好|早安|中午好|下午好|晚上好|猫猫|加菲)([!！。,.，~ ]|$)/i,[
+ function(c){return '嗨，'+ccHi()+'。本猫在。'+(c.wr.n?('这周你已经跑了 '+c.wr.n+' 次，'):'这周还没开张，')+'想让我看数据、排明天的量，还是帮你把计划改个时间？';},
+ function(c){return '在。'+ccHi()+'，'+ccHi2(c)+'想问什么直接说，比如「今天该不该跑」「膝盖有点疼」「跑多久合适」。';}
+]);
+K('who',/你是谁|你是什么|你是真人|你是ai|你是机器人|你能做什么|你会什么|有什么功能|怎么用|能帮我什么|有什么能帮|帮助我什么/,[
+ '我是跑步搭子里的加菲教练。只看你本机的记录：跑量、次数、连续天数、步数、配速，再给你明天的安排和几句实话。',
+ '不联网、不调模型、也不替你看病。你问训练、伤痛、天气、吃睡、减脂、比赛，我都能答；说一句「今天快走了 12 分钟」，我还能帮你记上。'
+]);
+K('thanks',/谢谢|感谢|辛苦|谢了|thx|thanks/,[
+ '不客气。记一笔、早点睡，就是对我最好的回礼。',
+ '客气什么。你出门那一步是你自己走的，本猫只是记账的。'
+]);
+K('bye',/再见|拜拜|晚安|先这样|回头聊|撤了|睡了|晚安啦/,[
+ '去吧。跑鞋放门口，明天见。',
+ '晚安。今天没跑也没关系，睡够比补课重要。'
+]);
+K('praise',/夸夸我|表扬我|我厉害|我棒|我优秀|我是不是很|求夸/,[
+ '夸你：你已经在记录了，这比 90% 说「明天开始」的人强。',
+ '本猫一般不夸人。但你今天愿意打开这个页面看自己的数据，就值得一句——稳。'
+]);
+K('chat',/陪我聊|聊会|聊聊天|说说话|在干嘛|干嘛呢/,[
+ '聊。本猫话不多，但都在。今天哪件事最累？',
+ '行，陪你两句。跑不跑先放一边，先说说你今天过得怎么样。'
+]);
+K('mood',/开心|高兴|心情(很)?好|心情不错|状态好|今天不错|顺利/,[
+ '好事。把这股劲留一点给明天，别今天高兴就多加五公里。',
+ '记着这个感觉。跑步最值钱的部分，就是跑完之后那半小时的清醒。'
+]);
+K('breakup',/失恋|分手|吵架|被骂|委屈|难过|想哭|崩溃|失眠了|压力大/,[
+ '先别急着解决什么。出门走 15 分钟，不用换装备，走到能呼吸顺一点为止。回来再想，事情通常没那么重。',
+ '你不需要一直很强。今天把饭吃了、觉睡了，就已经在做正确的事。跑步排在这些后面。'
+]);
+K('cheer',/打气|鼓励|加油|给我点力量|坚持不下去|撑不住/,[
+ '不用加油，你已经在跑。今天只要出门 10 分钟，就算赢；回来告诉我，我给你记上。',
+ '本猫不喜欢喊口号。你把鞋穿上，剩下的交给路。'
+]);
+K('meaning',/跑步的意义|为什么跑|图什么|值得吗|有什么用|跑步为了什么/,[
+ '跑步不解决任何问题，它只是让你有力气回去面对。你跑完那半小时的清醒，就是全部意义。',
+ '图什么？图你四十岁的时候还能自己爬楼梯，图你在烂日子里还有一个能出门的身体。'
+]);
+K('lonely',/一个人跑|孤独|没人陪|自己跑/,[
+ '一个人跑不是孤单，是终于没人打扰。本猫不下床，但会在这儿等你回来记一笔。',
+ '一个人跑最好。配速自己定，想停就停，不用迁就谁。'
+]);
+K('morning_hard',/起不来|早起困难|赖床|不想起床|起不来床/,[
+ '前一晚把鞋和衣服摆到床边，闹钟放远一点。起来只承诺「走 10 分钟」，走完想回就回，通常就不回了。',
+ '别跟意志力硬碰。把出门的动作拆到最小：穿鞋、开门、走。'
+]);
+K('procrast',/拖延|明天再|改天|下次|一直没开始|拖了/,[
+ '「明天开始」是最贵的四个字。今天只做 10 分钟，做完就可以停——开始了才有后面。',
+ '把目标砍到不可能失败：换鞋、下楼、走一圈。完成它，明天才有力气加。'
+]);
+K('perfect',/完美|不够好|要求高|达不到|应该更|自责/,[
+ '训练不需要完美，需要连续。断一天不算失败，断一个月才算；你现在还在，就没断。',
+ '对自己松一点。能长期跑下去的人，靠的都是「差不多就行」。'
+]);
+K('family',/家里人不支持|朋友笑|嘲笑|不理解|说我|嫌我/,[
+ '他们不用懂。你跑你的，记录会替你说话；等身体和状态变了，解释都省了。',
+ '被笑两句不丢人。真丢人的是笑你的人，连门都没出。'
+]);
+K('bored',/无聊|枯燥|没意思|腻了|不想跑同样|跑腻/,[
+ '换条路，别换目标。同一双鞋、新路线、新时间，20 分钟就够新鲜。',
+ '无聊是身体在说「这个刺激我熟了」。加一次短间歇，或换去公园跑，别加量。'
+]);
+K('festival',/冬至|过年|春节|中秋|生日|节日|新年/,[
+ '节日就好好过。吃一顿、睡够，跑步往后排；明天补一次轻松跑就行。',
+ '过节不必打卡证明什么。能安心休息，也是一种训练。'
+]);
+K('today',/今天.*(跑|动|练)|该不该跑|要不要跑|能不能跑|适合跑|可以跑吗/,[
+ function(c){if(c.dSince===0)return '今天已经跑过了，剩下的时间归恢复。真想动就走 20 分钟，别再跑，明天你会谢谢今天的克制。';return '今天可以跑，但别加量，20 分钟轻松跑就收。';},
+ function(c){if(c.dSince>=3)return '隔了 '+c.dSince+' 天，今天可以跑，但只跑 15–20 分钟、慢到能说话。别拿今天去补前几天的账，身体不认这个。';return '今天适合跑，20–25 分钟，慢一点，别追配速。';},
+ function(c){return '跑。20–25 分钟轻松跑，配速比你平时慢半分钟，跑完还有余力就对了。';}
+]);
+K('howlong',/多久|多长时间|几分钟|跑多少|跑多远/,[
+ function(c){var b=c.b.km/1000;if(c.ratio&&c.ratio>1.3&&c.wr.km>8000)return '这周量已经超基线了，今天 20 分钟封顶，走完也算。';if(b<=0)return '先从 15–20 分钟起，连三周不断，再每次加 5 分钟。';return '按你每周 '+b.toFixed(1)+' 公里的底子，单次 25–30 分钟最合适，别一次跑掉一周的量。';},
+ function(c){return '新手就按时间不按距离：20 分钟，跑不动就走，走跑交替也算完成。';}
+]);
+K('pace',/配速|多快|速度|跑快|跑慢|几分/,[
+ function(c){var p=c.pace7;return (p?('你近 7 天均配 '+ccPaceTxt(p)+'，'):'')+'轻松跑该是能完整说一句话的速度，比这个再慢 30 秒都正常。想练快，另开一次短间歇，别把每次跑都当测试。';},
+ function(c){return '大部分时间放在「慢得有点无聊」的配速上，一周只留一次快。快的定义是能顶住 3–5 分钟、说话费劲。';}
+]);
+K('freq',/一周.*(几次|多少)|每周.*(几次|多少)|跑几休几|频率|隔天/,[
+ function(c){return '每周 3 次、隔天跑，是能长期活下来的最低配置。'+nd(c)+'，先把这个数稳住再谈加量。';},
+ function(c){return '别定「每天跑」。定「每周三次」，剩下四天走路、拉伸、躺平都行。';}
+]);
+K('sore',/腿.*(酸|痛|疼)|肌肉酸|酸痛|酸疼|大腿疼|小腿疼/,[
+ function(c){return '酸是正常的延迟反应，痛不是。先减一半量，换成快走或游泳；如果两天没缓解、按压有明显痛点，去看医生，别硬扛。';},
+ function(c){return '今天别练腿了。热水冲一冲、睡够，明天还酸就再休一天——休息不是偷懒，是训练的一部分。';}
+]);
+K('knee',/膝盖|髌骨|膝/,[
+ function(c){return '膝盖的事先停跑，别靠意志力顶。改成快走或骑车，同时看两件事：鞋是不是该换了、这周量是不是涨太快。疼在膝盖外侧、上下楼明显，就尽快看运动医学。';},
+ function(c){return '先减量一半、放慢，跑完冰敷 10 分钟；一周还疼就停跑就医。膝盖不会跟你讲道理。';}
+]);
+K('shin',/胫骨|小腿前侧|小腿骨|迎面骨/,[
+ function(c){return '小腿前侧那条骨头按着疼，多半是量加太快。这周砍掉三成跑量，换骑车保持心肺；按压痛明显就停跑，别按着疼还跑。';}
+]);
+K('ankle',/脚踝|崴脚|足底|脚后跟|跟腱|足弓/,[
+ function(c){return '足底或跟腱早上第一步最疼，是典型过量信号。先停跑 3–5 天，做提踵和足底滚球；还疼就看医生，别拖成慢性的。';},
+ function(c){return '脚踝崴了先别跑，48 小时内冰敷、抬高。能正常走路不疼了再从快走开始，别急。';}
+]);
+K('cramp',/抽筋/,[
+ function(c){return '抽筋多半是疲劳加缺水。当场停下拉伸、补点含电解质的水；下次跑前别空腹太久，天热时每 20 分钟喝几口。';}
+]);
+K('stitch',/岔气|侧腹|肚子疼|肋/,[
+ function(c){return '岔气就减速，手按疼的那侧、深呼气，走一分钟通常就过去。频繁岔气多半是跑前吃太多或热身不够。';}
+]);
+K('warmup',/热身|拉伸|跑前准备|跑后拉伸|放松/,[
+ function(c){return '跑前 3 分钟快走 + 高抬腿 + 踝绕环，比静态拉伸有用；跑后走 5 分钟再拉小腿和大腿后侧，每个 30 秒。冷身比拉伸更被低估。';}
+]);
+K('breathe',/呼吸|喘|上气不接下气|气短/,[
+ function(c){return '喘说明配速快了，不是肺不行。降到能说完整句子的速度，用「吸两拍、呼两拍」把节奏压住，两周后同样速度就不喘了。';}
+]);
+K('cadence',/步频|步子|步幅|跨步/,[
+ function(c){return '步频往 170–180 靠，步子小一点、落地轻一点，膝盖压力会小很多。别刻意跨大步，那是刹车不是加速。';}
+]);
+K('heart',/心率|区间|zone|手表.*心/,[
+ function(c){return '轻松跑就压在最大心率的 60–70%（大致 180 减年龄上下），能说话、鼻子还能呼吸。手表飘就用手感判断，别被数字牵着跑。';}
+]);
+K('treadmill',/跑步机|室内跑|机跑/,[
+ function(c){return '跑步机调 1–2% 坡度更接近户外；别扶着扶手跑，摆臂会变形。机跑最容易闷，定 20 分钟就下，别硬撑。';}
+]);
+K('morning',/晨跑|早上跑|早起跑/,[
+ function(c){return '晨跑先喝 200 毫升水、吃半根香蕉再出门，前 10 分钟慢到像散步。血压高或前一晚没睡好，就别硬早起。';}
+]);
+K('night',/夜跑|晚上跑|下班跑|晚饭后/,[
+ function(c){return '夜跑把安全放第一：反光条、亮色衣服、别戴双耳耳机。饭后至少等 1 小时，跑完留 2 小时再睡，不然越跑越精神。';}
+]);
+K('fasted',/空腹/,[
+ function(c){return '空腹只适合 30 分钟内的轻松跑。起来先喝水，兜里带颗糖；跑超过 40 分钟或练强度，先吃点碳水。';}
+]);
+K('weather',/天气|下雨|太热|太冷|雾霾|空气|高温|降温|刮风/,[
+ function(c,t){
+  if(/雾霾|空气/.test(t))return '雾霾天别在户外跑，改成室内或直接休。吸进去的颗粒不会因为「只跑 20 分钟」就变少。';
+  if(/雨/.test(t))return '小雨可以跑，穿防风外套、别穿白鞋，跑完立刻换干衣服；雷雨、路面积水就改室内或休，别为了一次打卡冒这个险。';
+  if(/热|高温|℃/.test(t))return '超过 32℃ 就把跑量砍一半、挪到早晚，每 15 分钟喝几口水；头晕心慌立刻停。';
+  if(/冷|降温|零下|风/.test(t))return '冷的天气多穿一层、热身加倍，前 10 分钟慢到像走。风大就改成折返跑，别顶着风硬冲。';
+  return '天气不该用来证明意志力。太热太冷雾霾，减量或改室内，都不会让你退步。';
+ }
+]);
+K('shoe',/跑鞋|鞋子|鞋底|选鞋|换鞋/,[
+ function(c){return '跑鞋大概 800–1000 公里就该换，中底塌了最先伤膝盖。选鞋看脚型不看logo，鞋头留一指宽，别穿新鞋直接上长距离。';}
+]);
+K('posture',/跑姿|姿势|落地|前脚掌|后跟|含胸|驼背/,[
+ function(c){return '别纠结前脚掌还是后跟，先把三件事做对：身体微前倾、落地在重心下方、手臂前后摆不横摆。累的时候姿势最先垮，那就收工。';}
+]);
+K('strength',/力量|核心|深蹲|练腿|臀|平板/,[
+ function(c){return '每周两次、每次 15 分钟就够：深蹲、臀桥、提踵、平板。跑量上来后，力量训练是防伤，不是加分项。';}
+]);
+K('cross',/交叉训练|游泳|骑车|替代|换项/,[
+ function(c){return '跑不了的日子骑车或游泳 30 分钟，心肺照样练，关节压力小。'+nd(c)+'，别因为换项就觉得自己偷懒。';}
+]);
+K('fatloss',/减脂|减肥|瘦|掉秤|体重|肚子/,[
+ function(c){return '减脂靠的是每天的总热量差，跑步只是帮忙。每周 3 次、每次 30 分钟，配合少油少糖，一个月掉 1–2 公斤是健康速度；掉太快先掉的是水和肌肉。';},
+ function(c){return '别用跑步惩罚自己吃的东西。跑完正常吃饭，蛋白质吃够，比少吃更不容易反弹。';}
+]);
+K('diet',/跑前吃|吃什么|碳水|蛋白|早饭|晚饭|补给|能量/,[
+ function(c){return '跑前 1–2 小时吃点好消化的碳水（香蕉、面包）；跑后 1 小时内补蛋白加碳水，酸奶加水果就够。别空着肚子跑长距离。';}
+]);
+K('water',/喝水|补水|电解质|盐丸|口渴/,[
+ function(c){return '日常跑 30 分钟，跑前喝一杯就够；超过 1 小时或出汗多，才需要电解质。别一次灌太多，胃会晃。';}
+]);
+K('coffee',/咖啡|提神|美式/,[
+ function(c){return '跑前 30 分钟一杯美式确实能提一点状态，但别加糖浆、别在下午四点后喝。心悸就停，不值得。';}
+]);
+K('alcohol',/喝酒|酒|应酬|啤酒/,[
+ function(c){return '喝酒那天别跑，第二天也只快走。酒精会让恢复变慢、心率偏高，这笔账训练还不上。';}
+]);
+K('sleep',/睡|熬夜|失眠|困|没睡好/,[
+ function(c){return '睡不够就别练强度。宁可少跑一次，也别用一次训练换三天疲惫；今晚提前半小时躺下，比多跑 2 公里有用。';}
+]);
+K('sick',/感冒|发烧|生病|咳嗽|嗓子|阳了/,[
+ function(c){return '发烧就别跑，这是硬规则。只有鼻塞、嗓子轻微不适、体温正常，才可以走 15 分钟试试；胸闷咳嗽一律休息。';}
+]);
+K('period',/生理期|例假|月经|姨妈/,[
+ function(c){return '按身体来：不难受就走走或轻松跑，疼和量大就休。别在这个星期给自己加量，也不用补课。';}
+]);
+K('puke',/想吐|恶心|头晕|眼前发黑|心慌/,[
+ function(c){return '立刻停下、坐下或躺下、把腿抬高。多半是强度或天气太狠；缓过来也只走路回家。反复出现就去查一下，别猜。';}
+]);
+K('raceweek',/比赛周|赛前|比赛前|比赛那周|赛前一周/,[
+ function(c){return '赛前一周只做减法：跑量砍到平时的六成，最后一次强度课放在赛前 5 天，最后两天只走和轻松跑。别在赛前试新鞋新补给。';},
+ function(c){return '比赛周的目标是「站上起跑线时是新鲜的」。睡够比多跑一次重要，赛前一晚碳水吃熟悉的东西。';}
+]);
+K('thigh',/粗腿|腿粗|小腿粗|肌肉腿|腿会变粗/,[
+ function(c){return '跑步不会把腿跑粗。长距离更多是把线条跑细，真正让腿变粗的是大重量力量加高热量。跑完拉小腿 30 秒，别担心。';}
+]);
+K('earphone',/听歌|耳机|音乐/,[
+ function(c){return '路跑别戴双耳耳机，留一只耳朵听车。跑步机或操场上可以听，但别靠音乐撑配速，节奏容易被带快。';}
+]);
+K('sun',/防晒|晒|紫外|太阳/,[
+ function(c){return '早上十点后跑就涂防晒、戴帽子，脖子和手臂别漏。晒伤会让恢复变慢，不值。';}
+]);
+K('heavyleg',/腿沉|腿很重|迈不动|发沉/,[
+ function(c){return '腿沉多半是前两天量大了或没睡好。今天只走 15 分钟，或者干脆休；连续两天发沉就把跑量砍三成。';}
+]);
+K('race',/比赛|半马|全马|10公里|十公里|五公里|5公里|PB|破/,[
+ function(c){return '半马至少给 12 周，周跑量先稳定到 30 公里，再谈配速。现在能连续跑 5 公里不停，就已经在正确路上了。';},
+ function(c){return '比赛周只减量不加练，最后三天以走和轻松跑为主。PB 是训练堆出来的，不是比赛当天拼出来的。';}
+]);
+K('plateau',/平台期|没进步|瓶颈|停滞|上不去/,[
+ function(c){return '先看是不是一直用同一个速度、同一个距离。改一件事就够：加一次 20 分钟的长距离，或一周加一次短间歇，四周后再评估。';}
+]);
+K('stick',/坚持|懒|不想|没动力|放弃|枯燥|无聊|提不起/,[
+ function(c){return '别指望意志力。把跑鞋放门口、约一个固定时间、跑完立刻记一笔——你现在已经在记录，这比任何决心都管用。';},
+ function(c){return '允许自己只跑 10 分钟，出门就算赢。真正让人放弃的不是累，是「今天必须跑完 5 公里」这种门槛。';}
+]);
+K('tired',/累|疲劳|疲惫|歇|撑不住|没力气/,[
+ function(c){return '累就休，别用跑步还债。'+nd(c)+'，今天走 20 分钟、早点睡，明天状态会自己回来。';}
+]);
+K('anxiety',/焦虑|压力|烦|心情|难过|自我怀疑|没用|崩溃|emo/,[
+ function(c){return '先出门走 15 分钟，不用换装备。情绪不需要被解决，它需要被带着走一段路；回来再想，通常就没那么重了。';},
+ function(c){return '你不需要一直很强。今天能照顾好自己吃饭睡觉，就已经在做正确的事，跑步排在这些后面。';}
+]);
+K('compare',/别人|比较|晒|朋友圈|比我|跑得慢/,[
+ function(c){return '别人的配速是别人的训练史，跟你没关系。你只跟上周的自己比，'+nd(c)+'。';}
+]);
+K('reward',/奖励|等级|称号|积分|xp|经验|升级/,[
+ function(c){return '等级和称号只是把坚持看得见。别为了升级硬凑跑量，那会把奖励变成负担。';}
+]);
+K('data',/数据|本周跑量|统计|记录不准|没记录|记录/,[
+ function(c){var km=(c.wr.km/1000).toFixed(1);return '系统里这周是 '+km+' 公里、'+c.wr.n+' 次，连续 '+c.streak+' 天，今日步数 '+(c.step==null?'还没同步':fmtInt(c.step))+'。数据只记录跑，走路和力量不算进来。';}
+]);
+K('plan',/计划|改期|打卡|安排|调整/,[
+ function(c){var it=pl();if(!it.length)return '这周还没有计划，去「本周计划」按空档生成一份，再跟我说要改哪天。';var done=it.filter(function(i){return i.status==='done';}).length;return '本周 '+it.length+' 项，已完成 '+done+' 项。要改期就说「周三有课，周五只有 15 分钟」，我当场给你备选。';}
+]);
+K('rest',/休息|恢复|连跑|天天跑/,[
+ function(c){return '能连续跑不代表该连续跑。每周至少留两天完全不跑，睡觉、走路、拉伸，恢复才是训练长出来的地方。';}
+]);
+K('blister',/水泡|黑趾甲|磨脚|擦伤|起泡/,[
+ function(c){return '水泡别挑破，贴防磨贴、换干袜子，跑前涂点凡士林。黑趾甲是鞋头太窄，换大半码，别硬跑。';}
+]);
+K('newbie',/新手|零基础|第一次跑|刚开始|从没跑过|走跑/,[
+ function(c){return '第一次就用走跑：跑 1 分钟走 2 分钟，重复 7 次，20 分钟收工。连做三周再加跑步时长，别一上来就 5 公里。';}
+]);
+K('time',/没时间|太忙|加班|碎片|抽不出/,[
+ function(c){return '20 分钟也算一次训练。下楼就跑、不换场地、不拍照，忙的时候靠这个保住节奏；一周能保住两次就不算断。';}
+]);
+K('week',/这周|本周|怎么样|表现|状态|进度/,[
+ function(c){var km=(c.wr.km/1000).toFixed(1);if(!c.wr.n)return '这周还没跑，先别谈表现。今天出门 20 分钟，比复盘有用。';var tail=(c.ratio==null?'还没有 4 周基线，先稳住三周再谈进步。':(c.wr.km<8000?'刚开始恢复，量小不代表退步，先把次数补齐。':(c.ratio>1.3?'量偏大，收一点。':(c.ratio<0.6?'量偏少，可以再加一次。':'节奏正常，保持。'))));return '本周 '+km+' 公里、'+c.wr.n+' 次，连续 '+c.streak+' 天。'+tail;}
+]);
+function ccAnswer(k,c,t){
+ var txt=(t==null?ccTxt:t);
+ for(var i=0;i<CC_KB.length;i++)if(CC_KB[i].id===k){var arr=CC_KB[i].arr,f=arr[pickI(arr.length)%arr.length];return (typeof f==='function')?f(c,txt):f;}
+ return '这个本猫还得再想想。';
+}
+var ccTxt='';
+function ccLookup(txt){ccTxt=txt;
+ for(var i=0;i<CC_KB.length;i++){if(CC_KB[i].re.test(txt))return CC_KB[i];}
+ return null;
+}
+var CC_CHIPS=[['today','今天该不该跑'],['howlong','跑多久合适'],['pace','配速多少'],['knee','膝盖有点疼'],['sore','腿酸'],['stick','怎么坚持'],['fatloss','怎么减脂'],['diet','跑前吃什么'],['morning','晨跑还是夜跑'],['week','我这周怎么样'],['race','想跑半马'],['tired','有点累'],['sleep','没睡好'],['shoe','跑鞋怎么选'],['newbie','零基础怎么开始'],['anxiety','最近有点焦虑'],['period','生理期能跑吗'],['alcohol','喝酒后能跑吗'],['heart','心率多少合适'],['time','太忙没时间'],['meaning','跑步的意义'],['lonely','一个人跑'],['cheer','给我打气'],['praise','夸夸我'],['who','你能做什么'],['greet','打个招呼']];
+function ccChips(){
+ var out='',n=CC_CHIPS.length,per=8,page=Math.floor((daysAgo('2000-01-01')+ccSeed)%Math.ceil(n/per));
+ for(var i=page*per;i<Math.min(n,(page+1)*per);i++){var a=CC_CHIPS[i];
+  out+='<button class="chip" onclick="ccQuick(\''+a[0]+'\')">'+a[1]+'</button>';}
+ return out+'<button class="chip" style="border-style:dashed" onclick="ccSeed++;render()">换一批 ↻</button>';
+}
+function ccMatch(txt){var e=ccLookup(txt);return e?e.id:null;}
+function ccQuick(k){ccQ={q:ccAskLabel(k),a:ccAnswer(k,ccCtx())};pendingChange=null;render();}
+function ccAskLabel(k){for(var i=0;i<CC_CHIPS.length;i++)if(CC_CHIPS[i][0]===k)return CC_CHIPS[i][1];return k;}
+function ccSubmit(){
+ var el=document.getElementById('ccq');
+ var txt=(el&&el.value||'').trim();
+ if(!txt){toast('写一句，比如「今天该不该跑」');return;}
+ if(/只有|没空|有课|有晚课|改成|换到|调到|挪到|推迟|提前|来不及/.test(txt)){
+  sayReschedule(txt);
+  ccQ=pendingChange?{q:txt,a:'行，本猫把这项挪开，给你几个不撞课的时段。'}:
+   {q:txt,a:'这周还没有排计划，先去「本周计划」生成一份，再来改。'};
+  if(el)el.value='';render();return;
+ }
+ if(/(\d+(?:\.\d+)?)\s*(分钟|分|min|公里|千米|km)/.test(txt)&&/跑|走|骑|游|爬|划/.test(txt)){
+  sayCheckin(txt);
+  ccQ={q:txt,a:(state.plan&&state.plan.lastMsg)||'记下了。'};
+  if(el)el.value='';render();return;
+ }
+ var c=ccCtx(),e=ccLookup(txt);
+ if(e){ccQ={q:txt,a:ccAnswer(e.id,c)};}
+ else{
+  var pool=[
+   '这句本猫没吃透。问我「今天该不该跑」「跑多久」「配速多少」「膝盖疼」「怎么坚持」「怎么减脂」都行，也可以直接说「今天快走了 12 分钟」。',
+   '换个说法试试？本猫懂训练安排、配速、伤痛、天气、吃睡、减脂、比赛这些；也可以说一句「今天跑了 25 分钟」让我记上。',
+   '本猫只认自己看得懂的问题，不瞎编。你可以问今天要不要跑、跑多久、腿酸怎么办，或者说「周三有课，周五只有 15 分钟」让我改期。'
+  ];
+  ccQ={q:txt,a:pk(pool,c)};
+ }
+ pendingChange=null;render();
+}
+function ccReroll(){ccSeed++;render();}
 function viewToday(){
  var wr=weekRun(),st=statsOf(),li=levelInfo(st.xp),got=[];
  TITLES.forEach(function(t){if(t.get(st)>=t.goal)got.push(t.n);});
@@ -714,13 +1244,237 @@ function viewToday(){
  var stp=stepOf();
  var stepRow='<div class="card steprow" onclick="editSteps()"><div class="sr-l">👟 今日步数</div><div class="sr-r">'+
   (stp==null?'<span class="sr-add">未同步 · 点这里手填</span>':'<b>'+fmtInt(stp)+'</b> <small>步</small>')+'</div></div>';
- return head+ringCard()+cta+stepRow+
+ return head+ringCard()+planHomeCard()+cta+ccHomeCard()+stepRow+
   '<div class="dash">'+
    dcard('本周跑量',km.toFixed(1),'公里',sub1,'#2E9BD6','log')+
    dcard('跑步次数',wr.n,'次','累计 '+st.runs+' 次','#6C63C8','log')+
    dcard('连续跑步',streak(),'天','最长 '+st.maxStreak+' 天','#3E8F4E','log')+
    dcard('等级','Lv'+li.lv,'',lvName+' · 还差 '+li.left+' 点','#C08A2E','me')+
   '</div>';
+}
+
+/* ===== 周计划与打卡 ===== */
+var pendingChange=null;
+var DAYW={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'日':7,'天':7};
+var WK=['周一','周二','周三','周四','周五','周六','周日'];
+var SPT={run:{n:'跑步',t:'轻松跑',i:'🏃',met:8.3},walk:{n:'快走',t:'快走',i:'🚶',met:3.8},
+ bike:{n:'骑行',t:'骑行',i:'🚴',met:6.8},hike:{n:'爬山',t:'爬山',i:'⛰️',met:6},row:{n:'划船',t:'划船',i:'🚣',met:5.5}};
+function planPrefs(){
+ state.planPrefs=state.planPrefs||{freq:3,mins:30,sport:'run',days:[1,3,6]};
+ return state.planPrefs;
+}
+function planSet(k,v){
+ var p=planPrefs();
+ if(k==='days'){var i=p.days.indexOf(v);if(i>=0)p.days.splice(i,1);else p.days.push(v);p.days.sort();}
+ else p[k]=v;
+ save();render();
+}
+function planItems(){return (state.plan&&state.plan.week===weekStart())?state.plan.items:null;}
+function wkDate(wd){return addD(weekStart(),wd-1);}
+function planTitle(t){return (SPT[t]||SPT.walk).t;}
+function genPlan(){
+ var p=planPrefs();
+ if(!p.days.length){toast('先点几天你有空的');return;}
+ var ready=p.days.slice().sort(),items=[];
+ ready.slice(0,p.freq).forEach(function(wd,idx){
+  var last=(idx===Math.min(ready.length,p.freq)-1);
+  var mins=last?Math.min(60,p.mins+10):p.mins;
+  var type=p.sport==='mix'?['run','walk','bike'][idx%3]:p.sport;
+  items.push({id:'p'+Date.now()+idx,date:wkDate(wd),type:type,title:planTitle(type),minutes:mins,status:'pending',actualMin:0,actualDist:0});
+ });
+ state.plan={week:weekStart(),items:items,lastMsg:'已按每周 '+items.length+' 次、每次约 '+p.mins+' 分钟排好，可以一句话改期。'};
+ pendingChange=null;save();render();toast('计划已生成');
+}
+function sayDay(t){
+ var m=t.match(/周([一二三四五六日天])/);if(m)return DAYW[m[1]];
+ if(t.indexOf('今天')>=0)return wdi(today());
+ if(t.indexOf('明天')>=0)return wdi(addD(today(),1));
+ if(t.indexOf('后天')>=0)return wdi(addD(today(),2));
+ if(t.indexOf('昨天')>=0)return wdi(addD(today(),-1));
+ return null;
+}
+function saySport(t){
+ if(t.indexOf('快走')>=0||t.indexOf('散步')>=0||t.indexOf('走')>=0)return 'walk';
+ if(t.indexOf('骑行')>=0||t.indexOf('骑车')>=0)return 'bike';
+ if(t.indexOf('爬山')>=0)return 'hike';
+ if(t.indexOf('划船')>=0)return 'row';
+ if(t.indexOf('跑')>=0)return 'run';
+ return null;
+}
+function saySend(){
+ var el=document.getElementById('say');if(!el)return;
+ var txt=(el.value||'').trim();if(!txt){toast('说一句，比如「周三有晚课，周五只有 15 分钟」');return;}
+ var wantsChange=/只有|没空|有课|有晚课|改成|换到|调到|挪到|推迟|提前|来不及/.test(txt);
+ var hasNum=/(\d+(?:\.\d+)?)\s*(分钟|分|min|公里|千米|km)/.test(txt);
+ if(wantsChange){sayReschedule(txt);}
+ else if(hasNum){sayCheckin(txt);}
+ else{toast('没太听懂，试试「今天快走了 12 分钟」');}
+}
+function sayReschedule(txt){
+ var items=planItems();
+ if(!items||!items.length){toast('这周还没有计划，先生成一份');return;}
+ var wds=[],m,re=/周([一二三四五六日天])/g;
+ while((m=re.exec(txt)))wds.push(DAYW[m[1]]);
+ var limit=null,mm=txt.match(/(\d+(?:\.\d+)?)\s*(分钟|分|min)/);if(mm)limit=parseInt(mm[1],10);
+ var blocked=wds[0]||null,target=wds[1]||null;
+ var item=null;
+ if(blocked!=null)item=items.filter(function(i){return wdi(i.date)===blocked;})[0];
+ if(!item)item=items.filter(function(i){return i.status!=='done';})[0];
+ if(!item){toast('这周没有可调整的计划');return;}
+ var opts=[];
+ if(target!=null){
+  var cap=limit?Math.min(item.minutes,limit):item.minutes;
+  opts.push({wd:target,minutes:cap,tag:'按你给的时间'});
+ }
+ var used={};items.forEach(function(i){used[wdi(i.date)]=true;});
+ [3,2,4,6,7,5,1].forEach(function(wd){
+  if(wd===target||wd===blocked||used[wd])return;
+  if(opts.length>=3)return;
+  opts.push({wd:wd,minutes:Math.min(item.minutes,wd>=6?25:20),tag:'换个空档'});
+ });
+ pendingChange={item:item,opts:opts};
+ render();toast('排了 '+opts.length+' 个备选，选一个就改');
+}
+function sayConfirm(i){
+ if(!pendingChange)return;
+ var o=pendingChange.opts[i],it=pendingChange.item;
+ it.movedFrom=it.movedFrom||it.date;
+ it.date=wkDate(o.wd);it.minutes=o.minutes;it.status='pending';
+ if(o.minutes<=15){it.type='walk';it.title='快走';}
+ var from=it.movedFrom?it.movedFrom+' → ':'';
+ state.plan.lastMsg='已改期：'+from+WK[o.wd-1]+' · '+o.minutes+' 分钟'+(o.minutes<=15?'快走':'')+'，状态仍是待完成，等你打卡。';
+ pendingChange=null;save();render();
+ toast('已改到'+WK[o.wd-1]+' · '+o.minutes+' 分钟，仍为待完成');
+}
+function sayCheckin(txt){
+ var mins=null,dist=null;
+ var mm=txt.match(/(\d+(?:\.\d+)?)\s*(分钟|分|min)/);if(mm)mins=Math.round(parseFloat(mm[1]));
+ var km=txt.match(/(\d+(?:\.\d+)?)\s*(公里|千米|km)/);if(km)dist=Math.round(parseFloat(km[1])*1000);
+ var sport=saySport(txt)||'walk';
+ if(!mins&&dist)mins=Math.round(dist/1000*(sport==='run'?6.2:12));
+ var wd=sayDay(txt)||wdi(today());
+ var date=wkDate(wd);
+ var items=planItems()||[];
+ var cand=items.filter(function(i){return i.status!=='done';});
+ var target=cand.filter(function(i){return i.date===date;})[0]||null;
+ if(!target){
+  var moved=cand.filter(function(i){return i.movedFrom;});
+  if(moved.length)target=moved[moved.length-1];
+ }
+ if(!target){
+  var later=cand.filter(function(i){return i.date>date;}).sort(function(a,b){return a.date>b.date?1:-1;});
+  var earlier=cand.filter(function(i){return i.date<=date;}).sort(function(a,b){return a.date<b.date?1:-1;});
+  target=later[0]||earlier[0]||null;
+ }
+ var sp=SPT[sport]||SPT.walk;
+ if(!state.plan)state.plan={week:weekStart(),items:[],lastMsg:''};
+ state.logs.push({date:date,kind:'other',sport:sport,title:sp.n,icon:sp.i,duration:(mins||0)*60,
+  dist:dist||0,kcal:Math.round(sp.met*kgOf()*((mins||0)/60)*1.05),met:sp.met,gps:false,note:'一句话打卡',savedAt:new Date().toISOString()});
+ state.logs.sort(function(a,b){return a.date<b.date?1:-1;});
+ if(target){target.status='done';target.actualMin=mins||0;target.actualDist=dist||0;target.doneAt=date;}
+ var onTarget=target?(WK[wdi(target.date)-1]+' '+esc(target.title)):null;
+ state.plan.lastMsg='已打卡：'+WK[wd-1]+' '+sp.n+' '+(mins||0)+' 分钟'+(dist?(' · '+(dist/1000).toFixed(1)+' 公里'):'')+
+  (target?('，记在「'+onTarget+'」上'+(date!==target.date?'（提前完成）':'')+'，状态已完成。'):'，本周计划没这一项，已存进记录。');
+ save();render();toast('记下了：'+sp.n+' '+(mins||0)+' 分钟');
+}
+function planHomeCard(){
+ var items=planItems();
+ if(!items)return '<div class="card dlist" onclick="tab=\'plan\';render()"><div class="dl-l"><b>本周计划</b>'+
+  '<span class="tiny">还没排 · 按你的空档生成一份</span></div><span class="dl-go">生成 ›</span></div>';
+ var done=items.filter(function(i){return i.status==='done';}).length;
+ var next=items.filter(function(i){return i.status!=='done';})[0]||items[0];
+ var st=next.status==='done'?'done':'wait';
+ var stTxt=next.status==='done'?('已完成 · 实际 '+(next.actualMin||0)+' 分钟'):'待完成';
+ return '<div class="card" style="margin-top:9px;cursor:pointer" onclick="tab=\'plan\';render()">'+
+  '<div class="row" style="justify-content:space-between;align-items:center">'+
+   '<b style="font-size:13.5px">本周计划</b><span class="pstat '+st+'">'+stTxt+'</span></div>'+
+  '<div style="font-size:12.5px;color:#5F675A;margin-top:8px">'+(next.status==='done'?'本周这一版都完成了':'下一项：'+WK[wdi(next.date)-1]+' · '+esc(next.title)+' · '+next.minutes+' 分钟')+'</div>'+
+  '<div class="tiny" style="margin-top:5px">共 '+items.length+' 项 · 已完成 '+done+' 项 · 说一句就能打卡或改期 ›</div></div>';
+}
+function viewPlan(){
+ var items=planItems(),p=planPrefs(),msg=(state.plan&&state.plan.lastMsg)||'';
+ var head='<div class="dhead"><div class="dh-d">按空闲时间与偏好生成 · 一句话就能改</div><h1 class="dh-t">本周计划</h1></div>';
+ var list='',optCard='';
+ if(items&&items.length){
+  list=items.map(function(it){
+   var ok=it.status==='done';
+   return '<div class="pitem"><div class="pdays">'+WK[wdi(it.date)-1]+'<small>'+(it.date.slice(5).replace('-','/'))+'</small></div>'+
+    '<div class="pmain"><b>'+esc(it.title)+' · '+it.minutes+' 分钟</b>'+
+    '<span>'+(ok?('已完成 · 实际 '+(it.actualMin||0)+' 分钟'+(it.actualDist?' · '+(it.actualDist/1000).toFixed(1)+' 公里':'')):'待完成 · 还没打卡')+'</span></div>'+
+    '<span class="pstat '+(ok?'done':'wait')+'">'+(ok?'已完成':'待完成')+'</span></div>';
+  }).join('');
+  list='<div class="card" style="padding:4px 16px">'+list+'</div>'+
+   '<div class="row" style="margin-top:9px;justify-content:space-between;align-items:center">'+
+    '<span class="tiny" style="flex:1;padding-right:10px">'+(msg?esc(msg):'本周 '+items.length+' 项')+'</span></div>';
+  if(pendingChange){
+   var opts=pendingChange.opts.map(function(o,i){
+    return '<button class="opt2" onclick="sayConfirm('+i+')"><b>'+WK[o.wd-1]+' · '+o.minutes+' 分钟'+(o.minutes<=15?' 快走':'')+'</b>'+
+     '<span>'+o.tag+' · 确认后状态仍为待完成</span></button>';
+   }).join('');
+   optCard='<div class="card" style="padding:6px 16px 14px;border-color:#CDE08A"><div style="font-size:13px;margin-top:10px;line-height:1.7;color:#3A4030">把「'+WK[wdi(pendingChange.item.date)-1]+' · '+pendingChange.item.minutes+' 分钟」换个时间，选一个：</div>'+
+     opts+'<div class="tiny" style="margin-top:10px">不改也行，往下可以整周重排。</div></div>';
+  }
+ }else{
+  list='<div class="card" style="padding:16px"><div style="font-size:13px;line-height:1.8;color:#5F675A">还没有本周计划。选好频率、时长和有空的日子，我按你的空档排一份。</div></div>';
+ }
+ var gen='<h2>'+(items?'重排':'生成计划')+'</h2><div class="card" style="padding:14px">'+
+  '<div class="tiny" style="margin-bottom:6px">每周练几次</div><div class="opts">'+
+   [2,3,4].map(function(n){return '<button class="opt'+(p.freq===n?' sel':'')+'" onclick="planSet(\'freq\','+n+')">'+n+' 次</button>';}).join('')+'</div>'+
+  '<div class="tiny" style="margin:12px 0 6px">每次可用</div><div class="opts">'+
+   [15,30,45].map(function(n){return '<button class="opt'+(p.mins===n?' sel':'')+'" onclick="planSet(\'mins\','+n+')">'+n+' 分钟</button>';}).join('')+'</div>'+
+  '<div class="tiny" style="margin:12px 0 6px">偏好</div><div class="opts">'+
+   [['run','跑步'],['walk','快走'],['bike','骑行'],['mix','混合']].map(function(a){return '<button class="opt'+(p.sport===a[0]?' sel':'')+'" onclick="planSet(\'sport\',\''+a[0]+'\')">'+a[1]+'</button>';}).join('')+'</div>'+
+  '<div class="tiny" style="margin:12px 0 6px">哪几天有空</div><div class="opts">'+
+   [1,2,3,4,5,6,7].map(function(wd){return '<button class="opt'+(p.days.indexOf(wd)>=0?' sel':'')+'" onclick="planSet(\'days\','+wd+')">'+WK[wd-1].slice(1)+'</button>';}).join('')+'</div>'+
+  '<div style="height:14px"></div><button class="btn primary" onclick="genPlan()">'+(items?'重新生成本周计划':'生成本周计划')+'</button></div>';
+ return head+'<h2>本周安排</h2>'+list+
+  '<div class="tiny" style="margin:9px 2px 0;line-height:1.75">要改期或打卡，去「教练」页跟本猫说一句就行。</div>'+
+  (pendingChange?'<h2>确认改期</h2>'+optCard:'')+gen;
+}
+function sayFill(t){var el=document.getElementById('say');if(el){el.value=t;el.focus();}}
+
+function ccHomeCard(){
+ var c=ccCtx(),q=ccQuote(c),lv=levelInfo(c.st.xp).lv;
+ return '<div class="card cc-card" onclick="tab=\'coach\';render()">'+
+  '<div class="cc-ava">'+mascotSvg(lv)+'</div>'+
+  '<div class="cc-body"><b>加菲教练 <span class="cc-tag">AI</span></b>'+
+  '<div class="cc-q">'+esc(q)+'</div></div>'+
+  '<span class="dl-go">聊两句 ›</span></div>';
+}
+function viewCoach(){
+ var c=ccCtx(),tone=ccTone(c),lv=levelInfo(c.st.xp).lv;
+ var facts=ccFacts(c).map(function(t){return '<div class="cc-note" style="padding:5px 0">· '+t+'</div>';}).join('');
+ var rows=ccPlan(c,tone).map(function(r){
+  return '<div class="cc-pr"><div class="pd">'+r.d+'</div><div class="pb"><span class="pi">'+r.tag+'</span>'+
+   '<b>'+r.t+'</b><span>'+r.s+'</span></div></div>';
+ }).join('');
+ var asks=ccChips();
+ var ans=ccA?('<div class="card" style="margin-top:9px;padding:13px 14px"><div class="tiny" style="color:#8A9284">你问：'+ccAskLabel(ccA)+'</div>'+
+  '<div style="margin-top:7px;font-size:13.5px;line-height:1.8;color:#2A2F24">'+ccAnswer(ccA,c)+'</div></div>'):'';
+ var stp=c.step;
+ var box='<h2>问加菲</h2><div class="ccq">'+
+  '<svg class="mg" viewBox="0 0 24 24" fill="none" stroke="#2A2F24" stroke-width="1.9"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>'+
+  '<input id="ccq" placeholder="今天该不该跑 / 今天快走了 12 分钟" onkeydown="if(event.key===\'Enter\')ccSubmit()">'+
+  '<button class="go" onclick="ccSubmit()">问</button></div>'+
+  '<div class="cc-ask" style="margin-top:9px">'+asks+'</div>'+
+  (ccQ?('<div class="ccq-b"><div class="ccq-q">你问：'+esc(ccQ.q)+'</div><div class="ccq-a">'+esc(ccQ.a)+'</div></div>'):'')+
+  ccOptsHtml();
+ return '<div class="dhead"><div class="dh-d">加菲教练 · 只看本机记录</div><h1 class="dh-t">教练</h1>'+
+   '<div class="dh-m">本猫翻完你的记录，说说接下来该怎么走</div></div>'+
+  '<div class="cc-hero"><div>'+mascotSvg(lv)+'</div><div class="cc-bub"><div class="hi">'+ccHi()+' · 本猫刚翻完你的记录</div><p>'+ccLine(c)+'</p></div></div>'+box+
+  '<div class="cc-grid" style="margin-top:6px">'+
+   '<div class="cc-cell"><div class="l">本周跑量</div><div class="v">'+(c.wr.km/1000).toFixed(1)+'<small>公里</small></div></div>'+
+   '<div class="cc-cell"><div class="l">连续跑步</div><div class="v">'+c.streak+'<small>天</small></div></div>'+
+   '<div class="cc-cell"><div class="l">今日步数</div><div class="v">'+(stp==null?'—':'<span>'+fmtInt(stp)+'</span><small>步</small>')+'</div></div>'+
+   '<div class="cc-cell"><div class="l">近 7 天配速</div><div class="v" style="font-size:16px;padding-top:3px">'+(c.pace7?ccPaceTxt(c.pace7)+'<small>/公里</small>':'—')+'</div></div>'+
+  '</div>'+
+  '<h2>我看到的</h2><div class="card" style="padding:10px 14px">'+facts+'</div>'+
+  '<h2>接下来的安排</h2><div class="card cc-plan">'+rows+'</div>'+
+  '<div class="tiny" style="margin:9px 2px 0;line-height:1.75">'+ccFrame(c)+'</div>'+
+  '<h2>今天送你的话</h2><div class="card" style="padding:15px"><div class="cc-quote">「'+ccQuote(c)+'」</div>'+
+   '<div class="row" style="margin-top:11px;justify-content:space-between;align-items:center">'+
+    '<button class="btn ghost mini" onclick="ccReroll()">换一句</button><span class="tiny">只看本机记录 · 不联网</span></div></div>'+
+  '<div class="tiny" style="margin:10px 2px 22px;line-height:1.8">教练的建议由你记录里的跑量、次数、连续天数、步数推出来，不是医疗意见；身体真不舒服，以医生的话为准。</div>';
 }
 
 function viewRunHome(){
@@ -1763,6 +2517,7 @@ for(var i=0;i<tabs.length;i++){
  });
 }
 applyStepParam();
+try{var ic=document.getElementById("icCoach");if(ic)ic.innerHTML=catIcon();}catch(e){}
 render();
 (function(){
  var gp=document.getElementById('gpill'),tb=document.querySelector('.tabs');
